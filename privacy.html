@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy — Festival Connection</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1.25rem; color: #111; line-height: 1.55; }
+  h1 { font-size: 1.8rem; margin-bottom: 0.25rem; }
+  .updated { color: #666; font-size: 0.9rem; margin-bottom: 2rem; }
+  h2 { font-size: 1.15rem; margin-top: 2rem; }
+  h3 { font-size: 1rem; margin-top: 1.5rem; }
+  ul { padding-left: 1.25rem; }
+  code { background: #f4f4f4; padding: 0.1rem 0.3rem; border-radius: 3px; font-size: 0.9em; }
+  a { color: #0a66c2; }
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+  th, td { border-bottom: 1px solid #ddd; padding: 0.6rem 0.5rem; text-align: left; vertical-align: top; font-size: 0.93rem; }
+  th { background: #fafafa; }
+</style>
+</head>
+<body>
+<h1>Festival Connection — Privacy Policy</h1>
+<p class="updated">Last updated: June 17, 2026</p>
+
+<p>Festival Connection is built around minimizing what we know about you. We collect only what is strictly required to verify you are a real person, give you a handle other users can find, and comply with the app stores&rsquo; moderation and account-deletion requirements. Everything else &mdash; messages, contacts, photos, wallet activity, location &mdash; stays on your device.</p>
+
+<h2>Data we collect on our servers</h2>
+
+<table>
+  <thead>
+    <tr><th>Data</th><th>Purpose</th><th>How it&rsquo;s stored</th><th>Retention</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Phone number (hashed only)</strong></td>
+      <td>Verifying you are a real person via SMS one-time code (Twilio Verify).</td>
+      <td>SHA-256 hash. Plaintext phone number is never stored or logged by us.</td>
+      <td>Until you delete your account, then a 90-day deletion-compliance log entry.</td>
+    </tr>
+    <tr>
+      <td><strong>@handle (your username)</strong></td>
+      <td>Public identifier other users can search to start a chat.</td>
+      <td>Plaintext, by design.</td>
+      <td>Until account deletion, then a 90-day cooldown before the handle is re-registerable.</td>
+    </tr>
+    <tr>
+      <td><strong>Nostr public key</strong></td>
+      <td>End-to-end-encrypted direct-message addressing.</td>
+      <td>Plaintext (public by design of the Nostr protocol). Paired with your handle.</td>
+      <td>Until account deletion.</td>
+    </tr>
+    <tr>
+      <td><strong>Account-creation and deletion timestamps</strong></td>
+      <td>Apple App Store Guideline 5.1.1(v) and Play Store deletion-compliance disclosure.</td>
+      <td>Deletion compliance log, on our backend.</td>
+      <td>90 days after account deletion.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>That is the complete list. We do <strong>not</strong> store: your real name, email address, IP address, device identifiers, advertising identifiers, contact list, message contents, wallet balance or transaction history, location, browsing behavior, or any analytics. We do not use third-party analytics SDKs. We do not advertise. We do not track you across other apps or websites.</p>
+
+<h2>What stays on your device</h2>
+<ul>
+  <li><strong>Messages</strong> &mdash; direct messages are end-to-end encrypted on your device (NIP-04, migrating to NIP-44) before they leave. Neither we nor any relay can read the plaintext. Channel messages are signed-but-public by design.</li>
+  <li><strong>Encryption keys</strong> &mdash; generated on your device. Private keys never leave the device.</li>
+  <li><strong>Location</strong> &mdash; used to surface nearby channels and rank CrowdSync&trade; peers. Never transmitted to our servers.</li>
+  <li><strong>Photos and camera output</strong> &mdash; used for your profile picture and to scan QR codes. Not uploaded to us; if you set a profile picture, the URL is included in your public Nostr profile event.</li>
+  <li><strong>Bluetooth and Wi-Fi peer state</strong> &mdash; used by CrowdSync&trade; offline mesh. Never transmitted to our servers.</li>
+  <li><strong>Wallet keys, balance, and transactions</strong> (if you use the wallet) &mdash; handled by the Breez SDK Liquid on your device. We do not see your wallet activity.</li>
+</ul>
+
+<h2>Channel messages are public &mdash; by design</h2>
+<p>Public-channel messages are broadcast to Nostr relays and are visible to anyone who subscribes to that channel. Do not put anything private in a public-channel message. Direct messages between users are end-to-end encrypted; channel messages are not.</p>
+
+<h2>Moderation and reporting (Apple Guideline 5.1.1, Play Store UGC policy)</h2>
+<p>Every chat message and channel post has a Report button. Every user can be Blocked. Blocked users are hidden from your view across Chats, Channels, and Nearby. We review reports and act on objectionable content or abusive users within 24 hours.</p>
+
+<h2>Deleting your account</h2>
+<p>In the app, go to <strong>Settings &rarr; Delete Account</strong>. This permanently removes your handle, phone hash, Nostr public key, and account record from our backend. A 90-day cooldown applies before the handle becomes re-registerable by anyone else. The deletion is irreversible. Uninstalling the app also removes the device-side data (messages, keys, settings).</p>
+
+<h2>Third-party services we communicate with</h2>
+
+<h3>Twilio Verify &mdash; SMS phone-number verification</h3>
+<p>Festival Connection uses <a href="https://www.twilio.com/docs/verify/api">Twilio Verify</a> to send the one-time SMS code that confirms ownership of your phone number. Twilio sees your plaintext phone number and the code; we receive only an &ldquo;approved&rdquo; or &ldquo;denied&rdquo; result. See the <a href="https://www.twilio.com/legal/privacy-notice">Twilio Privacy Notice</a>.</p>
+
+<h3>Our own Nostr relay &mdash; <code>relay.festivalconnection.com</code></h3>
+<p>We operate a Nostr relay at <code>wss://relay.festivalconnection.com</code> and a handle-reservation backend at <code>https://relay.festivalconnection.com/handle</code>. These are the only servers we run. Our relay sees your Nostr public key, your IP address (as with any internet connection), and the message envelopes you publish (encrypted ciphertext for direct messages, signed plaintext for channel posts). Our logs retain only what is necessary to operate the service; we do not index per-user message content.</p>
+
+<h3>Other Nostr relays</h3>
+<p>For redundancy, the app also communicates with a fallback set of public Nostr relays &mdash; including <code>relay.damus.io</code>, <code>relay.nostr.band</code>, <code>nos.lol</code>, <code>relay.snort.social</code>, and <code>nostr.wine</code>. Each relay operator has its own privacy and retention policy, which we do not control. Each relay sees the same envelope information described above.</p>
+
+<h3>Breez SDK Liquid &mdash; Lightning wallet (optional)</h3>
+<p>If you use the wallet, the app integrates the open-source <a href="https://breez.technology/sdk/">Breez SDK Liquid</a>. Wallet keys, balance, and transactions are handled on your device by Breez. Transactions you send or receive are broadcast to the public Liquid Network &mdash; pseudonymous but visible on the public ledger. Festival Connection does not see, store, or forward your wallet activity. See the <a href="https://breez.technology/privacy-policy/">Breez Privacy Policy</a>.</p>
+
+<h3>Coinbase Onramp &mdash; Buy Sats (optional)</h3>
+<p>If you tap <em>Buy Sats</em>, the app launches the <a href="https://www.coinbase.com/onramp">Coinbase Onramp</a> checkout flow inside an in-app web view. Your destination wallet address is passed to Coinbase to fund. Payment details, identity verification, and personal information you enter in the Coinbase sheet are governed by the <a href="https://www.coinbase.com/legal/privacy">Coinbase Privacy Policy</a>. Festival Connection does not see, store, or forward your card or bank details.</p>
+
+<h2>Permissions and what we use them for</h2>
+<ul>
+  <li><strong>Bluetooth</strong> &mdash; discover and exchange messages with nearby Festival Connection devices via CrowdSync&trade;. No Bluetooth data leaves the immediate peer mesh.</li>
+  <li><strong>Local Network</strong> (iOS) / <strong>Nearby Wi-Fi Devices</strong> (Android) &mdash; extend CrowdSync&trade; over local Wi-Fi without traversing the internet.</li>
+  <li><strong>Location</strong> &mdash; surface channels for the venue you are at and rank CrowdSync&trade; peers. Stays on device.</li>
+  <li><strong>Camera</strong> &mdash; scan QR codes to add contacts; set your profile picture.</li>
+  <li><strong>Photo Library</strong> &mdash; pick a profile picture you choose. We do not enumerate or upload your library.</li>
+  <li><strong>Microphone</strong> &mdash; voice notes you record. End-to-end encrypted to the recipient.</li>
+  <li><strong>Contacts</strong> &mdash; only when you tap &ldquo;Invite friends&rdquo; to send an invite via the system Share sheet.</li>
+  <li><strong>Notifications</strong> &mdash; deliver local notifications when peers reach you. Notifications are generated locally; no push service is involved.</li>
+</ul>
+
+<h2>Children</h2>
+<p>Festival Connection is not directed at children under 13 (or under 16 in the European Union). We do not knowingly collect data from minors. If we discover that a minor has registered, we will delete the account.</p>
+
+<h2>Data retention summary</h2>
+<p>The only data we hold about you on our servers is: your <strong>phone hash</strong>, <strong>handle</strong>, <strong>Nostr public key</strong>, and <strong>account-lifecycle timestamps</strong>. Everything else (messages, contacts, photos, wallet activity, location) is on your device. Settings &rarr; Delete Account removes the server-side data; uninstalling the app removes the device-side data.</p>
+
+<h2>Changes to this policy</h2>
+<p>If this policy changes, the updated date at the top of this page will change and the new policy will be published at this URL. Material changes will be communicated through the App Store and Play Store release notes.</p>
+
+<h2>Contact</h2>
+<p>Questions about this policy or the app: <a href="mailto:abrahamvargascare@icloud.com">abrahamvargascare@icloud.com</a>.</p>
+
+<p style="margin-top: 3rem; color: #888; font-size: 0.85rem;">Festival Connection is operated by APPXSTUDIOS LLC. &copy; 2026.</p>
+
+</body>
+</html>
